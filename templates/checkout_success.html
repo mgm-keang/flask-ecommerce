@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h2>Thank you for your order!</h2>
+  <p>We've recorded your demo order. A real app would send an email and charge a payment method.</p>
+  <details>
+    <summary>View order details</summary>
+    <pre>{{ order | tojson(indent=2) }}</pre>
+  </details>
+  <a href="{{ url_for('catalog') }}" role="button">Back to catalog</a>
+</article>
+{% endblock %}

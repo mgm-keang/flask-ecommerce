@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "E-Shop" }}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block style %} {% endblock %}
+</head>
+<body>
+  <nav class="container-fluid">
+    <ul>
+      <li><strong><a href="{{ url_for('catalog') }}" class="brand">E-Shop</a></strong></li>
+        <li><a href="{{ url_for('catalog') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+    </ul>
+    <ul>
+      <li><a href="{{ url_for('catalog') }}">Catalog</a></li>
+      <li><a href="{{ url_for('cart_view') }}">Cart ({{ cart_count }})</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div>
+          {% for category, msg in messages %}
+            <article class="flash {{ category }}">{{ msg }}</article>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container">
+    <small>Demo store — products from <a href="https://fakestoreapi.com/products" target="_blank" rel="noreferrer">Fake Store API</a>.</small>
+  </footer>
+
+{% block script %}
+
+{% endblock %}
+</body>
+</html>

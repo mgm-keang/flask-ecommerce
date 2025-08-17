@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <div class="grid">
+    <div>
+      <img src="{{ product.image }}" alt="{{ product.name }}" style="width:100%;height:280px;object-fit:contain;">
+    </div>
+    <div>
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.description }}</p>
+      <p><em>Category:</em> {{ product.category }}</p>
+      <p><em>Rating:</em> {{ product.rating }} ({{ product.count }} reviews)</p>
+      <p><strong>${{ '%.2f'|format(product.price) }}</strong></p>
+      <form action="{{ url_for('cart_add', pid=product.id) }}" method="post">
+        <label>Quantity
+          <input type="number" name="qty" min="1" value="1">
+        </label>
+        <button type="submit">Add to Cart</button>
+      </form>
+    </div>
+  </div>
+</article>
+{% endblock %}

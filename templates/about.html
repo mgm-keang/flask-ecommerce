@@ -1,0 +1,513 @@
+{% extends "base.html" %}
+
+{% block style %}
+<style>
+    /* About Page Specific Styles */
+    .hero-section {
+        text-align: center;
+        padding: 4rem 0;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+        animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-subtitle {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 300;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .feature-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 1rem;
+    }
+
+    .feature-description {
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+        font-size: 1rem;
+    }
+
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+        padding: 2rem;
+        background: rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 500;
+    }
+
+    .team-section {
+        margin: 4rem 0;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+        color: white;
+        margin-bottom: 3rem;
+        font-weight: 600;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .team-member {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .team-member:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .member-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+        font-weight: 600;
+    }
+
+    .member-name {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+
+    .member-role {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .member-bio {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .cta-section {
+        text-align: center;
+        padding: 3rem 2rem;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        margin: 3rem 0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .cta-title {
+        font-size: 2rem;
+        color: white;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .cta-description {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .cta-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .cta-button:hover::before {
+        left: 100%;
+    }
+
+    /* Floating Animation */
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .floating {
+        animation: float 4s ease-in-out infinite;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .stats-section {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .team-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-section floating">
+    <h1 class="hero-title">About E-Shop</h1>
+    <p class="hero-subtitle">Your premier destination for cutting-edge electronics and innovative technology solutions</p>
+</div>
+
+<div class="stats-section">
+    <div class="stat-item">
+        <span class="stat-number" data-target="10000">0</span>
+        <span class="stat-label">Happy Customers</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number" data-target="500">0</span>
+        <span class="stat-label">Products</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number" data-target="50">0</span>
+        <span class="stat-label">Countries</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number" data-target="5">0</span>
+        <span class="stat-label">Years Experience</span>
+    </div>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3 class="feature-title">Fast Delivery</h3>
+        <p class="feature-description">Lightning-fast shipping with same-day delivery available in major cities. Your tech essentials delivered when you need them.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">Secure Shopping</h3>
+        <p class="feature-description">Bank-level security with SSL encryption and secure payment processing. Shop with confidence knowing your data is protected.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3 class="feature-title">Premium Quality</h3>
+        <p class="feature-description">Carefully curated selection of top-tier electronics from trusted brands. Every product meets our rigorous quality standards.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3 class="feature-title">24/7 Support</h3>
+        <p class="feature-description">Round-the-clock customer service with expert tech support. Our team is always ready to help with your questions.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3 class="feature-title">Best Prices</h3>
+        <p class="feature-description">Competitive pricing with regular deals and discounts. Get premium technology without breaking the bank.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3 class="feature-title">Easy Returns</h3>
+        <p class="feature-description">Hassle-free 30-day return policy with free return shipping. Not satisfied? We'll make it right, guaranteed.</p>
+    </div>
+</div>
+
+<div class="team-section">
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="team-grid">
+        <div class="team-member">
+            <div class="member-avatar">JS</div>
+            <h3 class="member-name">John Smith</h3>
+            <p class="member-role">Founder & CEO</p>
+            <p class="member-bio">Tech entrepreneur with 15+ years experience in e-commerce and consumer electronics.</p>
+        </div>
+        
+        <div class="team-member">
+            <div class="member-avatar">MJ</div>
+            <h3 class="member-name">Maria Johnson</h3>
+            <p class="member-role">Head of Operations</p>
+            <p class="member-bio">Operations specialist ensuring smooth logistics and customer satisfaction across all channels.</p>
+        </div>
+        
+        <div class="team-member">
+            <div class="member-avatar">DL</div>
+            <h3 class="member-name">David Lee</h3>
+            <p class="member-role">Lead Developer</p>
+            <p class="member-bio">Full-stack developer creating seamless shopping experiences with cutting-edge web technologies.</p>
+        </div>
+        
+        <div class="team-member">
+            <div class="member-avatar">SK</div>
+            <h3 class="member-name">Sarah Kim</h3>
+            <p class="member-role">Customer Success Manager</p>
+            <p class="member-bio">Dedicated to ensuring every customer has an exceptional experience with our products and services.</p>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    <h2 class="cta-title">Ready to Start Shopping?</h2>
+    <p class="cta-description">Discover our amazing collection of premium electronics and find your next favorite tech gadget.</p>
+    <a href="{{ url_for('catalog') }}" class="cta-button">Shop Now</a>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+// Animated Counter for Statistics
+function animateCounter(element, target) {
+    let current = 0;
+    const increment = target / 100;
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            current = target;
+            clearInterval(timer);
+        }
+        element.textContent = Math.floor(current).toLocaleString();
+    }, 20);
+}
+
+// Intersection Observer for triggering animations when in view
+const observerOptions = {
+    threshold: 0.5,
+    rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const statNumbers = entry.target.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                animateCounter(stat, target);
+            });
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+// Start observing when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) {
+        observer.observe(statsSection);
+    }
+});
+
+// Smooth scroll animation for feature cards
+document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.feature-card');
+    
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 100);
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        cardObserver.observe(card);
+    });
+});
+
+// Parallax effect for hero section
+document.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const hero = document.querySelector('.hero-section');
+    if (hero) {
+        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+    }
+});
+
+// Add sparkle effect on hover for feature icons
+document.querySelectorAll('.feature-icon').forEach(icon => {
+    icon.addEventListener('mouseenter', function() {
+        this.style.animation = 'sparkle 0.8s ease-in-out';
+    });
+    
+    icon.addEventListener('animationend', function() {
+        this.style.animation = '';
+    });
+});
+
+// Add CSS for sparkle animation
+const sparkleStyle = document.createElement('style');
+sparkleStyle.textContent = `
+    @keyframes sparkle {
+        0%, 100% { transform: scale(1) rotate(0deg); }
+        25% { transform: scale(1.1) rotate(-5deg); }
+        50% { transform: scale(1.2) rotate(0deg); }
+        75% { transform: scale(1.1) rotate(5deg); }
+    }
+`;
+document.head.appendChild(sparkleStyle);
+</script>
+{% endblock %}

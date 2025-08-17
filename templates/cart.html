@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+
+
+{% block content %}
+<h2>Your Cart</h2>
+{% if items %}
+  <table role="grid">
+    <thead>
+      <tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <img src="{{ item.image }}" alt="{{ item.name }}" style="width:64px;height:64px;object-fit:contain;">
+            {{ item.name }}
+          </div>
+        </td>
+        <td>${{ '%.2f'|format(item.price) }}</td>
+        <td>
+          <form action="{{ url_for('cart_update', pid=item.id) }}" method="post" style="display:inline-flex;gap:0.25rem;">
+            <input type="number" name="qty" min="0" value="{{ item.qty }}" style="color: black !important;">
+            <button type="submit">Update</button>
+          </form>
+        </td>
+        <td>${{ '%.2f'|format(item.line_total) }}</td>
+        <td>
+          <form action="{{ url_for('cart_delete', pid=item.id) }}" method="post">
+            <button type="submit" class="secondary">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="subtotal"><strong>Subtotal:</strong> ${{ '%.2f'|format(subtotal) }}</p>
+  <a href="{{ url_for('checkout') }}" role="button">Proceed to Checkout</a>
+{% else %}
+  <p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
