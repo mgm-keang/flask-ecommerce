@@ -8,14 +8,17 @@
   <form method="post">
     <div class="grid">
       <label>Full name
-        <input type="text" name="name" required>
+        <input type="text" name="name" required placeholder="Your name">
       </label>
       <label>Email
-        <input type="email" name="email" required>
+        <input type="email" name="email" required placeholder="you@example.com">
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" required placeholder="+855 12 345 678">
       </label>
     </div>
     <label>Shipping address
-      <textarea name="address" rows="3" required></textarea>
+      <textarea name="address" rows="3" required placeholder="Street, City, Province, ZIP"></textarea>
     </label>
     <button type="submit">Place order</button>
   </form>

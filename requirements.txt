@@ -3,3 +3,11 @@ requests>=2.31.0
 itsdangerous>=2.1.2
 Jinja2>=3.1.2
 Werkzeug>=3.0.1
+
+
+#Flask==3.0.3
+#Flask-Mailman==1.1.1
+#gunicorn==22.0.0
+requests==2.32.3
+python-dotenv==1.0.1
+#Pillow==10.4.0

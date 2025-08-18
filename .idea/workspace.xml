@@ -14,6 +14,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="HTML File" />
+        <option value="Python Script" />
       </list>
     </option>
   </component>
@@ -81,21 +82,14 @@
       <updated>1755343505872</updated>
       <workItem from="1755343507063" duration="4633000" />
       <workItem from="1755396946617" duration="621000" />
-      <workItem from="1755397637764" duration="5880000" />
+      <workItem from="1755397637764" duration="7222000" />
+      <workItem from="1755409784438" duration="8134000" />
+      <workItem from="1755480048457" duration="221000" />
+      <workItem from="1755480298083" duration="9003000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/app.py</url>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
